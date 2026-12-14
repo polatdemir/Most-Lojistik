@@ -1,0 +1,794 @@
+<!DOCTYPE html><html lang="tr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOST Lojistik — Balıkesir Merkez Kurye ve Lojistik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F1E32',
+        'brand-gold': '#C89B3B',
+        'brand-gold-bright': '#FCCA65',
+        'brand-terracotta': '#D95D24',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F1E32',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#233146',
+        'light-on-primary-container': '#EBF1FF',
+        'light-secondary': '#7A5900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#A63B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#5A1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FB',
+        'light-on-background': '#1B1B1D',
+        'light-surface': '#FBF9FB',
+        'light-surface-dim': '#DBD9DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F5',
+        'light-surface-container': '#EFEDEF',
+        'light-surface-container-high': '#EAE7E9',
+        'light-surface-container-highest': '#E4E2E4',
+        'light-on-surface': '#1B1B1D',
+        'light-surface-variant': '#E1E2E9',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'light-inverse-surface': '#0F1E32',
+        'light-inverse-on-surface': '#F2F0F2',
+        'light-inverse-primary': '#F0BF5B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '72px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="Altın Kabartmalı MOST Lojistik Logosu.svg">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }
+    .site-header { background: linear-gradient(180deg, #091424 0%, #0F1E32 68%, rgba(15, 30, 50, 0.96) 100%); transition: background 280ms ease, backdrop-filter 280ms ease, box-shadow 280ms ease, border-color 280ms ease; }
+    .site-header.is-scrolled { background: linear-gradient(180deg, rgba(9, 20, 36, 0.88) 0%, rgba(15, 30, 50, 0.74) 100%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: rgba(200, 155, 59, 0.25); box-shadow: 0 12px 32px -8px rgba(7, 14, 26, 0.6); }
+    .site-header .nav-pattern { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0) 100%); transition: opacity 280ms ease; }
+    .site-footer { background: linear-gradient(180deg, #091424 0%, #0F1E32 30%, #0F1E32 70%, #091424 100%); }
+    .site-footer .footer-pattern { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 25%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0) 100%); }
+    .model-card { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease; }
+    .model-card:hover { transform: translateY(-6px) scale(1.02); z-index: 10; border-color: #C89B3B; box-shadow: 0 18px 36px -14px rgba(15, 30, 50, 0.18); }
+    .model-card-navy:hover { box-shadow: 0 20px 40px -12px rgba(15, 30, 50, 0.45); }
+    .district-panels-grid { display: grid; overflow: hidden; }
+    .district-panel { grid-area: 1 / 1; transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1), visibility 450ms ease; }
+    .district-panel.is-inactive-left { opacity: 0; transform: translateX(-28px); pointer-events: none; visibility: hidden; }
+    .district-panel.is-inactive-right { opacity: 0; transform: translateX(28px); pointer-events: none; visibility: hidden; }
+    .district-panel.is-active { opacity: 1; transform: translateX(0); pointer-events: auto; visibility: visible; }
+    .cta-sweep-btn { position: relative; overflow: hidden; isolation: isolate; transition: color 320ms ease; }
+    .cta-sweep-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: scaleX(0); transform-origin: left center; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .cta-sweep-btn:hover::before, .cta-sweep-btn:focus-visible::before { transform: scaleX(1); }
+    .cta-sweep-gold::before { background: #C89B3B; }
+    .cta-sweep-gold:hover { color: #0F1E32 !important; }
+    .cta-sweep-navy::before { background: #C89B3B; }
+    .cta-sweep-navy:hover { color: #0F1E32 !important; }
+    .hero-cta-btn { position: relative; overflow: hidden; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, background-color 240ms ease, border-color 240ms ease; }
+    .hero-cta-btn::after { content: ""; position: absolute; inset: 0; width: 60%; background: linear-gradient(115deg, transparent 10%, rgba(255, 255, 255, 0.32) 50%, transparent 90%); transform: translateX(-180%) skewX(-18deg); pointer-events: none; transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-cta-btn:hover::after, .hero-cta-btn:focus-visible::after { transform: translateX(260%) skewX(-18deg); }
+    .hero-cta-btn .material-symbols-outlined { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-cta-btn:hover .material-symbols-outlined { transform: translateX(2px) scale(1.12); }
+    .hero-cta-btn:active { transform: translateY(-1px) scale(0.98); }
+    .hero-cta-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -6px rgba(217, 93, 36, 0.55), 0 0 0 1px rgba(252, 202, 101, 0.35); }
+    .hero-cta-secondary:hover { transform: translateY(-3px); border-color: #FCCA65; box-shadow: 0 12px 28px -6px rgba(252, 202, 101, 0.28); }
+    .site-header.is-scrolled .nav-pattern { opacity: 0.16 !important; }
+    .site-header .nav-inner { height: 5rem; transition: height 280ms ease; }
+    .site-header.is-scrolled .nav-inner { height: 3.75rem; }
+    .site-header .nav-logo { height: 3rem; transition: height 280ms ease; }
+    .site-header.is-scrolled .nav-logo { height: 2.25rem; }
+    .site-header .nav-brand-title { transition: font-size 280ms ease; }
+    .site-header.is-scrolled .nav-brand-title { font-size: 1.125rem; }
+    .nav-box-btn { position: relative; border-radius: 6px; transition: color 220ms ease, background-color 220ms ease; }
+    .nav-box-btn::before, .nav-box-btn::after { content: ""; position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; border-radius: 6px; transition: width 260ms cubic-bezier(0.2, 0, 0, 1), height 260ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease; }
+    .nav-box-btn::before { top: 0; left: 0; border-top: 1.5px solid #FCCA65; border-left: 1.5px solid #FCCA65; }
+    .nav-box-btn::after { bottom: 0; right: 0; border-bottom: 1.5px solid #FCCA65; border-right: 1.5px solid #FCCA65; }
+    .nav-box-btn:hover, .nav-box-btn:focus-visible { color: #FCCA65 !important; background-color: rgba(252, 202, 101, 0.08); }
+    .nav-box-btn:hover::before, .nav-box-btn:hover::after, .nav-box-btn:focus-visible::before, .nav-box-btn:focus-visible::after { width: 100%; height: 100%; opacity: 1; }
+  </style>
+</head>
+<body id="top" class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header id="site-header" class="site-header sticky top-0 z-30 overflow-hidden border-b border-brand-gold/15">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-b from-transparent to-[#0F1E32]/85 z-[5]"></div>
+      <svg aria-hidden="true" class="nav-pattern absolute inset-0 w-full h-full z-0 pointer-events-none text-brand-gold" style="opacity: 0.35;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="most-royal-nav" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M0 40 C16 26 26 16 40 0 C54 16 64 26 80 40 C64 54 54 64 40 80 C26 64 16 54 0 40 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <path d="M12 40 C24 30 30 24 40 12 C50 24 56 30 68 40 C56 50 50 56 40 68 C30 56 24 50 12 40 Z" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2"></path>
+            <path d="M40 22 C43 29 48 32 45 38 C43 35 41 35 40 42 C39 35 37 35 35 38 C32 32 37 29 40 22 Z" fill="currentColor"></path>
+            <path d="M33 43 L47 43 M36 46 L44 46 M40 46 L40 53" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+            <path d="M22 40 C26 36 28 36 30 40 C28 44 26 44 22 40 Z M58 40 C54 36 52 36 50 40 C52 44 54 44 58 40 Z" fill="none" stroke="currentColor" stroke-width="0.8"></path>
+            <circle cx="0" cy="0" r="5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+            <circle cx="80" cy="0" r="5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+            <circle cx="0" cy="80" r="5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+            <circle cx="80" cy="80" r="5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+            <circle cx="40" cy="56" r="1.3" fill="currentColor"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#most-royal-nav)"></rect>
+      </svg>
+      <div class="nav-inner relative z-10 max-w-7xl mx-auto px-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-md shrink-0">
+          <img src="Altın Kabartmalı MOST Lojistik Logosu.svg" alt="MOST Lojistik Logo" class="nav-logo w-auto object-contain rounded-sm">
+          <span class="nav-brand-title hidden sm:inline font-headline font-bold text-xl sm:text-2xl tracking-tight text-brand-gold-bright">MOST Lojistik</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-gutter-md">
+          <a href="#top" aria-current="page" class="nav-box-btn px-3.5 py-2 font-label text-label-lg text-brand-gold-bright" data-design-text-token="label-lg">Anasayfa</a>
+          <a href="#hizmetler" class="nav-box-btn px-3.5 py-2 font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Hizmetler</a>
+          <a href="#bolgeler" class="nav-box-btn px-3.5 py-2 font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Bölgeler</a>
+          <a href="BasvuruPaneli.html" class="nav-box-btn px-3.5 py-2 font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Başvuru Paneli</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-gutter-md shrink-0">
+          <a href="tel:+902665550142" aria-label="Bizi Arayın: 0266 555 01 42" title="0266 555 01 42" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-brand-gold/50 bg-light-primary-container/70 text-brand-gold-bright hover:border-brand-gold-bright hover:bg-brand-gold/15 hover:scale-105 hover:shadow-[0_0_12px_rgba(252,202,101,0.35)] transition-all duration-200">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          </a>
+          <a href="BasvuruPaneli.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="nav-box-btn inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3 sm:px-gutter-lg py-2 sm:py-2.5 rounded bg-light-tertiary text-light-on-tertiary font-label text-xs sm:text-label-lg hover:bg-brand-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base sm:text-title-lg" aria-hidden="true">assignment_add</span>
+            <span data-design-text-token="label-lg">Hemen Başvur</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-brand-gold/40 bg-light-primary-container/70 text-brand-gold-bright hover:border-brand-gold-bright transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" aria-label="Mobil menü" hidden class="md:hidden relative z-10 border-t border-brand-gold/20 bg-[#0B1728]/95 backdrop-blur-md px-gutter-lg py-gutter-md flex flex-col gap-1">
+        <a href="#top" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded font-label text-label-lg text-brand-gold-bright bg-brand-gold/10">Anasayfa</a>
+        <a href="#hizmetler" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-primary hover:text-brand-gold-bright hover:bg-brand-gold/10 transition-colors">Hizmetler</a>
+        <a href="#bolgeler" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-primary hover:text-brand-gold-bright hover:bg-brand-gold/10 transition-colors">Bölgeler</a>
+        <a href="BasvuruPaneli.html" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-primary hover:text-brand-gold-bright hover:bg-brand-gold/10 transition-colors">Başvuru Paneli</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden bg-brand-navy text-light-on-primary py-section-lg border-b border-light-primary-container">
+        <img src="hero-arkaplan.jpg" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-sm scale-105 opacity-25 pointer-events-none">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0F1E32] via-[#0F1E32]/65 to-transparent z-[1]"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-light-primary-container border border-brand-gold">
+              <span class="material-symbols-outlined text-brand-gold-bright text-title-md" aria-hidden="true">location_on</span>
+              <span class="font-label text-label-md text-brand-gold-bright" data-design-text-token="label-md">Balıkesir Merkez • Altıeylül &amp; Karesi</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile sm:text-display-md md:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+              Şehrin Kalbinde Hızlı, Güvenilir ve Samimi Kurye Ağı
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+              Restoranlardan çiçekçilere, e-ticaret butiklerinden acil evraklara kadar Balıkesir Merkez&#39;in her sokağına dakikalar içinde ulaşıyoruz. Hem işletmenize özel kurye desteği alın hem de MOST filosuna katılın.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="BasvuruPaneli.html?tip=isletme" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hero-cta-btn hero-cta-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg hover:bg-brand-terracotta">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-lg">İşletme Başvurusu Yap</span>
+              </a>
+
+              <a href="BasvuruPaneli.html?tip=kurye" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hero-cta-btn hero-cta-secondary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded border border-brand-gold bg-light-primary-container text-brand-gold-bright font-label text-label-lg hover:bg-brand-navy">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">two_wheeler</span>
+                <span data-design-text-token="label-lg">Kurye Olarak Katıl</span>
+              </a>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-3 gap-gutter-sm sm:gap-gutter-lg pt-gutter-lg border-t border-light-primary-container mt-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-lg sm:text-headline-md md:text-headline-lg text-brand-gold-bright tabular-nums" data-design-text-token="headline-lg">17 dk</span>
+                <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Ortalama Teslimat</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-lg sm:text-headline-md md:text-headline-lg text-brand-gold-bright tabular-nums" data-design-text-token="headline-lg">44+</span>
+                <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Aktif Merkez Mahalle</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-lg sm:text-headline-md md:text-headline-lg text-brand-gold-bright tabular-nums" data-design-text-token="headline-lg">08:00–02:00</span>
+                <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Kesintisiz Operasyon</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-lg overflow-hidden border border-brand-gold bg-light-primary-container">
+              <img src="hero-kurye.jpg" alt="MOST Lojistik Balıkesir moto kuryesi" class="w-full h-64 sm:h-80 lg:h-96 object-cover">
+              <div class="p-gutter-lg bg-brand-navy border-t border-light-primary-container flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-brand-gold-bright" aria-hidden="true">verified</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-primary" data-design-text-token="label-md">Canlı Merkez Dağıtım</span>
+                    <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Altıeylül &amp; Karesi Saha Ekibi</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hizmetler Section -->
+      <section id="hizmetler" class="scroll-mt-20">
+        <!-- Services Showcase -->
+        <div class="py-section-lg bg-light-surface">
+          <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+                  Her Sektöre Özel Yerel Teslimat Çözümleri
+                </h2>
+                <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                  Balıkesir esnafının günlük temposunu biliyoruz. İster sıcak yemek, ister hassas çiçek buketi, ister ticari paket olsun; doğru ekipmanla taşıyoruz.
+                </p>
+              </div>
+              <a href="#dagitim-modelleri" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-tertiary hover:text-light-primary transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-lg">Dağıtım Modellerini İncele</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Featured Photo Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="restoran-kurye.jpg" alt="Restoran ve kafe paket servis kuryesi" class="w-full h-56 object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Restoran &amp; Kafe Paket Servis</h3>
+                    <span class="px-2.5 py-1 rounded bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md" data-design-text-token="label-md">Termal Çanta</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Öğle ve akşam yoğunluğunda siparişleriniz soğumadan müşteriye ulaşsın. Paket başı veya saatlik sabit kurye seçeneğiyle çalışın.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-surface-container-high flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Ort. 15–27 dk</span>
+                <a href="BasvuruPaneli.html?tip=isletme" class="font-label text-label-lg text-light-primary hover:text-light-tertiary inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Teklif Al</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Featured Photo Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="cicek-teslimat.jpg" alt="Çiçekçi ve hassas paket teslimatı" class="w-full h-56 object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Çiçek &amp; Hassas Gönderi</h3>
+                    <span class="px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Özel Taşıma</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Buketler, pastalar ve kırılabilir butik ürünler sarsıntısız sabitleme bölmeleriyle özenle taşınır, fotoğraflı teslimat onayı iletilir.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-surface-container-high flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Randevulu / Anlık</span>
+                <a href="BasvuruPaneli.html?tip=isletme" class="font-label text-label-lg text-light-primary hover:text-light-tertiary inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Teklif Al</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Featured Photo Card 3: VIP Evrak -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="vip-evrak-kurye.jpg" alt="VIP Evrak, Muhasebe ve Medikal Kurye teslimatı" class="w-full h-56 object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">VIP Evrak, Muhasebe &amp; Medikal Kurye</h3>
+                    <span class="px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">Ekspres &amp; İmza</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Noter, mali müşavirlik, avukatlık büroları ve eczaneler için imza karşılığı güvenli, doğrudan noktadan noktaya ekspres taşıma.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-surface-container-high flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Noktadan Noktaya</span>
+                <a href="BasvuruPaneli.html?tip=isletme" class="font-label text-label-lg text-light-primary hover:text-light-tertiary inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Teklif Al</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Featured Photo Card 4: Manav Teslimatları -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="manav-teslimat.jpg" alt="Taze manav meyve ve sebze teslimatı" class="w-full h-56 object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Manav Teslimatları</h3>
+                    <span class="px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Taze Taşıma</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Günlük taze meyve, sebze ve pazar poşetlerini ezilmeden, özenle seçilmiş taşıma kasalarıyla doğrudan kapıya ulaştırıyoruz.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-light-surface-container-high flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Ort. 15–27 dk</span>
+                <a href="BasvuruPaneli.html?tip=isletme" class="font-label text-label-lg text-light-primary hover:text-light-tertiary inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Teklif Al</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Secondary Services Row -->
+          <div class="grid grid-cols-1 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex items-start gap-gutter-md h-full">
+              <div class="w-12 h-12 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Esnaf &amp; E-Ticaret Aynı Gün Dağıtım</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Yerel mağazanızdan çıkan siparişleri kargo şubelerinde bekletmeden aynı gün Altıeylül ve Karesi adreslerine teslim ediyoruz.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Bölgeler Section -->
+      <section id="bolgeler" class="scroll-mt-20">
+        <!-- Working Models Banner -->
+        <div id="dagitim-modelleri" class="relative overflow-hidden bg-brand-navy text-light-on-primary py-section-lg border-b border-light-primary-container">
+          <img src="hero-arkaplan.jpg" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-sm scale-105 opacity-25 pointer-events-none">
+          <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-brand-gold-bright" data-design-text-token="label-md">HİZMET MODELLERİ</span>
+            <h2 class="font-headline text-display-md-mobile sm:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+              Balıkesir Merkez İçin Esnek Dağıtım Modelleri
+            </h2>
+            <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty" data-design-text-token="body-lg">
+              İster günde 5 paket gönderen bir butik çiçekçi olun, ister yoğun saatlerde 100+ sipariş çıkaran bir restoran; işinize en uygun kurye modelini seçin.
+            </p>
+          </div>
+        </div>
+
+        <!-- Working Models Cards -->
+        <div class="py-section-lg bg-light-surface">
+          <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="model-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">local_shipping</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Esnek Model</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Paket Başı Ödeme</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Sabit maliyet olmadan yalnızca gönderdiğiniz paket kadar ödeyin. Çiçekçiler, pastaneler ve butik mağazalar için idealdir.
+                  </p>
+                  <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                    <li>• Ortalama 12 dk içinde mağazadan alım</li>
+                    <li>• Mesafe bazlı şeffaf ücretlendirme</li>
+                    <li>• Haftalık tek fatura kolaylığı</li>
+                  </ul>
+                </div>
+                <a href="BasvuruPaneli.html?tip=isletme" class="cta-sweep-btn cta-sweep-navy inline-flex items-center justify-center w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Paket Başı Başvur</span>
+                </a>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="model-card model-card-navy bg-brand-navy text-light-on-primary border-2 border-brand-gold rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span class="material-symbols-outlined text-headline-md text-brand-gold-bright" aria-hidden="true">two_wheeler</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md" data-design-text-token="label-md">En Çok Tercih Edilen</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Saatlik / Günlük Sabit Kurye</h3>
+                  <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+                    Sadece sizin işletmenize tahsis edilen kurye ile öğle ve akşam pik saatlerinde hiç beklemeyin.
+                  </p>
+                  <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-brand-gold/45 font-body text-body-sm text-light-on-primary-container">
+                    <li>• Yedek kurye ve izin garantisi</li>
+                    <li>• Kendi markanızla uyumlu termal çanta</li>
+                    <li>• Günlük 4, 8 veya 12 saat vardiya</li>
+                  </ul>
+                </div>
+                <a href="BasvuruPaneli.html?tip=isletme" class="cta-sweep-btn cta-sweep-gold inline-flex items-center justify-center w-full py-2.5 rounded bg-light-tertiary text-light-on-tertiary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Sabit Kurye Talep Et</span>
+                </a>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="model-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">hub</span>
+                    <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kurumsal</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Gün İçi Toplu &amp; Karma Filo</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Çoklu şubeli işletmeler, eczane depoları ve e-ticaret satıcıları için rota optimizasyonlu toplu dağıtım.
+                  </p>
+                  <ul class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                    <li>• Sabah ve öğleden sonra toplu alım</li>
+                    <li>• İmza ve OTP teslimat doğrulama</li>
+                    <li>• Özel operasyon koordinatörü</li>
+                  </ul>
+                </div>
+                <a href="BasvuruPaneli.html?tip=isletme" class="cta-sweep-btn cta-sweep-navy inline-flex items-center justify-center w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Kurumsal Görüşme Planla</span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+        <!-- Balıkesir Coverage Section -->
+        <div class="py-section-lg bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Altıeylül ve Karesi&#39;nin Her Sokağını Avucumuzun İçi Gibi Biliyoruz
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Ulusal zincirlerin aksine Balıkesir trafiğini, ara sokaklarını ve yoğun saatlerini bilen yerel kuryelerle çalışıyoruz. Böylece adres tarifiyle vakit kaybetmeden doğrudan kapıya ulaşıyoruz.
+            </p>
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">WhatsApp &amp; Telefon üzerinden birebir operasyon desteği</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kurye ve işletme için şeffaf haftalık hakediş takibi</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Yağışlı ve yoğun saatlerde dinamik filo takviyesi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <!-- District Interactive Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+              <div role="tablist" aria-label="Balıkesir Merkez İlçeleri" class="flex sm:inline-flex p-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant gap-1 mb-gutter-md">
+                <button role="tab" id="tab-altieylul" aria-selected="true" aria-controls="panel-altieylul" tabindex="0" onclick="switchDistrict(&#39;altieylul&#39;)" class="flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer">
+                  <span data-design-text-token="label-lg">Altıeylül Bölgesi</span>
+                </button>
+                <button role="tab" id="tab-karesi" aria-selected="false" aria-controls="panel-karesi" tabindex="-1" onclick="switchDistrict(&#39;karesi&#39;)" class="flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer">
+                  <span data-design-text-token="label-lg">Karesi Bölgesi</span>
+                </button>
+              </div>
+
+              <div class="district-panels-grid">
+                <div role="tabpanel" id="panel-altieylul" aria-labelledby="tab-altieylul" class="district-panel is-active p-gutter-md sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-md">
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Altıeylül Aktif Mahalleler</h3>
+                    <span class="font-mono text-mono-md text-light-tertiary">Alım: 8–14 dk</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Bahçelievler</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Plevne</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Atatürk</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Gazi Osman Paşa</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Gümüşçeşme</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Sütlüce</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Dinkçiler</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Hasan Basri Çantay</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Çayırhisar</div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" id="panel-karesi" aria-labelledby="tab-karesi" class="district-panel is-inactive-right p-gutter-md sm:p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-md">
+                    <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Karesi Aktif Mahalleler</h3>
+                    <span class="font-mono text-mono-md text-light-tertiary">Alım: 8–14 dk</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Paşaalanı</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Toygar</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Sakarya</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Kuva-yi Milliye</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Ege Mahallesi</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Adnan Menderes</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Maltepe</div>
+                    <div class="px-3 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">Atatürk / Çarşı</div>
+                    <div class="px-3 py-2.5 rounded bg-brand-navy text-light-on-primary border border-brand-gold/35 font-body text-body-md font-medium shadow-sm transition-transform duration-200 hover:-translate-y-0.5">2. Sakarya</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Coverage Table -->
+        <div class="py-section-lg bg-light-surface-container-low border-y border-light-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md sm:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">İlçe &amp; Mahalle Teslimat Süreleri</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Altıeylül ve Karesi merkez mahallelerinde ortalama alım ve teslimat pencereleri.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th class="px-gutter-lg py-3.5 font-label text-label-md text-light-on-surface">İlçe</th>
+                    <th class="px-gutter-lg py-3.5 font-label text-label-md text-light-on-surface">Başlıca Mahalleler</th>
+                    <th class="px-gutter-lg py-3.5 font-label text-label-md text-light-on-surface">Kurye Alım Süresi</th>
+                    <th class="px-gutter-lg py-3.5 font-label text-label-md text-light-on-surface">Teslimat Penceresi</th>
+                    <th class="px-gutter-lg py-3.5 font-label text-label-md text-light-on-surface">Durum</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-surface-container-high font-body text-body-md">
+                  <tr>
+                    <td class="px-gutter-lg py-4 font-semibold text-light-on-surface">Altıeylül Merkez</td>
+                    <td class="px-gutter-lg py-4 text-light-on-surface-variant">Bahçelievler, Plevne, Atatürk, Gümüşçeşme</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">8 – 12 dk</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">20 – 30 dk</td>
+                    <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-4 font-semibold text-light-on-surface">Karesi Merkez</td>
+                    <td class="px-gutter-lg py-4 text-light-on-surface-variant">Paşaalanı, Toygar, Sakarya, Kuva-yi Milliye</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">8 – 14 dk</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">22 – 32 dk</td>
+                    <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-4 font-semibold text-light-on-surface">Çevre Yerleşimler</td>
+                    <td class="px-gutter-lg py-4 text-light-on-surface-variant">Çayırhisar, Bigadiç Yolu, Organize Sanayi</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">15 – 20 dk</td>
+                    <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums">35 – 45 dk</td>
+                    <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Planlı</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual Application CTA Band -->
+      <section class="py-section-lg bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div class="rounded-lg bg-brand-navy text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg border border-brand-gold">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-brand-gold-bright" data-design-text-token="label-md">İŞLETMELER İÇİN</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Kurye Derdini Bize Bırakın</h3>
+              <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+                Restoran, çiçekçi veya mağazanız için günlük paket hacminize uygun kurye planını hemen oluşturalım.
+              </p>
+            </div>
+            <div>
+              <a href="BasvuruPaneli.html?tip=isletme" class="cta-sweep-btn cta-sweep-gold inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-white text-brand-navy font-label text-label-lg">
+                <span data-design-text-token="label-lg">İşletme Başvuru Formuna Git</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-tertiary" data-design-text-token="label-md">KURYELER İÇİN</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">MOST Filosunda Yerini Al</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Kendi motorunla veya şirket aracıyla Altıeylül ve Karesi&#39;de düzenli ve yüksek kazançlı teslimatlara başla.
+              </p>
+            </div>
+            <div>
+              <a href="BasvuruPaneli.html?tip=kurye" class="cta-sweep-btn cta-sweep-navy inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Kurye Başvuru Formuna Git</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer relative overflow-hidden text-light-on-primary border-t border-brand-gold/15 py-section">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#091424]/85 to-transparent z-[5]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#091424]/90 to-transparent z-[5]"></div>
+      <svg aria-hidden="true" class="footer-pattern absolute inset-0 w-full h-full z-0 pointer-events-none text-brand-gold" style="opacity: 0.35;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="most-royal-footer" width="96" height="96" patternUnits="userSpaceOnUse">
+            <path d="M0 48 C18 32 32 18 48 0 C64 18 78 32 96 48 C78 64 64 78 48 96 C32 78 18 64 0 48 Z" fill="none" stroke="currentColor" stroke-width="1"></path>
+            <path d="M14 48 C28 36 36 28 48 14 C60 28 68 36 82 48 C68 60 60 68 48 82 C36 68 28 60 14 48 Z" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2.5 2.5"></path>
+            <path d="M48 26 C52 34 57 38 54 46 C51 42 49 42 48 51 C47 42 45 42 42 46 C39 38 44 34 48 26 Z" fill="currentColor"></path>
+            <path d="M39 52 L57 52 M43 56 L53 56 M48 56 L48 64" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+            <path d="M26 48 C31 43 34 43 36 48 C34 53 31 53 26 48 Z M70 48 C65 43 62 43 60 48 C62 53 65 53 70 48 Z" fill="none" stroke="currentColor" stroke-width="0.9"></path>
+            <circle cx="0" cy="0" r="6" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="96" cy="0" r="6" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="96" r="6" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="96" cy="96" r="6" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="68" r="1.5" fill="currentColor"></circle>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#most-royal-footer)"></rect>
+      </svg>
+      <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <img src="Altın Kabartmalı MOST Lojistik Logosu.svg" alt="MOST Lojistik" class="h-14 w-auto self-start object-contain rounded-sm">
+          <p class="font-body text-body-md text-light-on-primary-container max-w-sm" data-design-text-token="body-md">
+            Balıkesir Merkez (Altıeylül ve Karesi) odaklı yerel kurye ve ticari dağıtım çözüm ortağınız.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-brand-gold-bright" data-design-text-token="title-md">Hızlı Bağlantılar</h4>
+          <a href="#top" class="font-body text-body-md text-light-on-primary-container hover:text-brand-gold-bright">Anasayfa</a>
+          <a href="#hizmetler" class="font-body text-body-md text-light-on-primary-container hover:text-brand-gold-bright">Hizmetler</a>
+          <a href="#bolgeler" class="font-body text-body-md text-light-on-primary-container hover:text-brand-gold-bright">Bölgeler</a>
+          <a href="BasvuruPaneli.html" class="font-body text-body-md text-light-on-primary-container hover:text-brand-gold-bright">Başvuru Paneli</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-brand-gold-bright" data-design-text-token="title-md">Balıkesir Operasyon Merkezi</h4>
+          <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Paşaalanı Mah. Bandırma Cad. No:42, Karesi / Balıkesir</p>
+          <p class="font-mono text-mono-md text-light-on-primary">0266 555 01 42</p>
+          <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">info@mostlojistik.com</p>
+        </div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg mt-gutter-xl pt-gutter-lg border-t border-light-primary-container flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">© 2026 MOST Lojistik. Tüm hakları saklıdır.</span>
+        <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Altıeylül • Karesi Yerel Kurye Ağı</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isOpen = !menu.hidden;
+      menu.hidden = isOpen;
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      icon.textContent = isOpen ? 'menu' : 'close';
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        icon.textContent = 'menu';
+      }
+    }
+
+    function switchDistrict(district) {
+      const isAlti = district === 'altieylul';
+      const tabAlti = document.getElementById('tab-altieylul');
+      const tabKaresi = document.getElementById('tab-karesi');
+      const panelAlti = document.getElementById('panel-altieylul');
+      const panelKaresi = document.getElementById('panel-karesi');
+
+      tabAlti.setAttribute('aria-selected', isAlti ? 'true' : 'false');
+      tabAlti.tabIndex = isAlti ? 0 : -1;
+      tabKaresi.setAttribute('aria-selected', !isAlti ? 'true' : 'false');
+      tabKaresi.tabIndex = !isAlti ? 0 : -1;
+
+      if (isAlti) {
+        tabAlti.className = 'flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer';
+        tabKaresi.className = 'flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer';
+        panelAlti.classList.remove('is-inactive-left', 'is-inactive-right');
+        panelAlti.classList.add('is-active');
+        panelKaresi.classList.remove('is-active', 'is-inactive-left');
+        panelKaresi.classList.add('is-inactive-right');
+      } else {
+        tabKaresi.className = 'flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer';
+        tabAlti.className = 'flex-1 sm:flex-initial px-gutter-md sm:px-gutter-lg py-2.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-xs sm:text-label-lg transition-all duration-300 ease-out cursor-pointer';
+        panelKaresi.classList.remove('is-inactive-left', 'is-inactive-right');
+        panelKaresi.classList.add('is-active');
+        panelAlti.classList.remove('is-active', 'is-inactive-right');
+        panelAlti.classList.add('is-inactive-left');
+      }
+    }
+
+    (function () {
+      const header = document.getElementById('site-header');
+      if (!header) return;
+      const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 20);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+
+
+</body></html>
